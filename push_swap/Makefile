@@ -87,7 +87,7 @@ fclean: clean
 # Recompile everything
 re: fclean all
 
- # Phony targets (They are not real files)
+# Phony targets (They are not real files)
 .PHONY: all clean fclean re bonus
 
 # =============================================================================#
