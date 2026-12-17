@@ -1,58 +1,61 @@
-#!/usr/bin/env python3
 # ########################################################################### #
-#   shebang: 1                                                                #
+#   shebang: 0                                                                #
 #                                                          :::      ::::::::  #
 #   ft_achievement_tracker.py                            :+:      :+:    :+:  #
 #                                                      +:+ +:+         +:+    #
 #   By: fradiaz <fradiaz@student.42malaga.com>       +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/11/21 16:38:09 by fradiaz             #+#    #+#            #
-#   Updated: 2026/11/23 21:29:27 by fradiaz            ###   ########.fr      #
+#   Updated: 2026/12/17 17:53:07 by fradiaz            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
 import random
 
-def gen_player_achievements() -> set:
-    achievement_list = [
+achievement_list = set([
         "Crafting Genius", "Worls Savior", "Master Explorer",
         "Collector Supreme", "Untouchable", "Boss Slayer",
         "Strategist", "Unstoppable", "Speed Runner", "Survivor",
         "Treasure Hunter", "First Steps", "Sharp Mind",
-    ]
+    ])
+
+
+def gen_player_achievements() -> set:
     k = random.randint(4, 8)
-    new_set = set(random.sample(achievement_list, k=k))
+    new_set = set(random.sample(list(achievement_list), k=k))
     return new_set
 
 
-def create_team() -> dict:
-    players = {
-        "Alice" : gen_player_achievements(),
-        "Bob" : gen_player_achievements(),
-        "Charlie" : gen_player_achievements(),
-        "Dylan" : gen_player_achievements()
-    }
-    return players
 
-
-def analize_team(new_team: dict) -> None:
-        distinct = set()
-        common = set()
-        #difference = set()
-        for key, value in new_team.items():
-            print(f"Player {key}: {value}")
-        for value in new_team.values():
-            distinct = distinct.union(value)
-        print(f"\nAll distinct achievements: {distinct}")
-        for value in new_team.values():
-            common = common.intersection(value)
-        print(f"\nCommon achievement: {common}")
-        # for value in new_team.values():
-        #     difference = set.difference(value)
-        # print(difference)
+def analize_team() -> None:
+    carmen = gen_player_achievements()
+    dolores = gen_player_achievements()
+    carlos = gen_player_achievements()
+    ode = gen_player_achievements()
+    print(
+        f"Player Carmen: {carmen}\n"
+        f"Player Dolores: {dolores}\n"
+        f"Player Carlos: {carlos}\n"
+        f"Player Ode: {ode}\n"
+        )
+    union = set().union(carmen, dolores, carlos, ode)
+    print(f"All distinct achievements: {union}\n")
+    common = carmen.intersection(dolores, carlos, ode)
+    print(f"Common achievements: {common}\n")
+    print(
+        f"Only Carmen have: {carmen.difference(dolores, carlos, ode)}\n"
+        f"Only Dolores have: {dolores.difference(carmen, carlos, ode)}\n"
+        f"Only Carlos have: {carlos.difference(carmen, dolores, ode)}\n"
+        f"Only Ode have: {ode.difference(carmen, dolores, carlos)}\n"
+    )
+    print(
+        f"Carmen is missing: {achievement_list.difference(carmen)}\n"
+        f"Dolores is missing: {achievement_list.difference(dolores)}\n"
+        f"Carlos is missing: {achievement_list.difference(carlos)}\n"
+        f"Ode is missing: {achievement_list.difference(ode)}"
+    )
 
 
 if __name__ == "__main__":
     print("=== Achievement Tracker System ===\n")
-    players = create_team()
-    analize_team(players)
+    analize_team()
