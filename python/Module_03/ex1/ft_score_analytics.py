@@ -6,7 +6,7 @@
 #   By: fradiaz <fradiaz@student.42malaga.com>       +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/11/20 08:03:19 by fradiaz             #+#    #+#            #
-#   Updated: 2026/12/17 17:51:57 by fradiaz            ###   ########.fr      #
+#   Updated: 2026/12/21 10:46:58 by fradiaz            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -22,19 +22,20 @@ def validate_input(value: str) -> int:
 
 
 def process_input() -> None:
-    array_num = list()
+    array_num: list[int] = []
     if len(sys.argv) == 1:
         print(
             f"No scores provided. Usage: python{sys.version[0]} {sys.argv[0]}"
-            "<score1> <score2> ..."
+            " <score1> <score2> ..."
         )
         return
-    try:
-        for arg in sys.argv[1:]:
+    for arg in sys.argv[1:]:
+        try:
             new = validate_input(arg)
             array_num.append(new)
-    except ValueError as error:
-        print(f"{error}")
+        except ValueError as error:
+            print(f"{error}")
+    if not array_num:
         print(
             f"No scores provided. Usage: python{sys.version[0]} {sys.argv[0]}"
             "<score1> <score2> ..."
@@ -44,7 +45,7 @@ def process_input() -> None:
             f"Scores processed: {array_num}\n"
             f"Total players: {len(array_num)}\n"
             f"Total score: {sum(array_num)}\n"
-            f"Average score: {round(sum(array_num) / len(sys.argv[1:]), 1)}\n"
+            f"Average score: {round(sum(array_num) / len(array_num), 1)}\n"
             f"High score: {max(array_num)}\n"
             f"Low score: {min(array_num)}\n"
             f"Score range: {max(array_num) - min(array_num)}"

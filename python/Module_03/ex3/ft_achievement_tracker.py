@@ -6,7 +6,7 @@
 #   By: fradiaz <fradiaz@student.42malaga.com>       +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/11/21 16:38:09 by fradiaz             #+#    #+#            #
-#   Updated: 2026/12/17 17:53:07 by fradiaz            ###   ########.fr      #
+#   Updated: 2026/12/19 15:14:05 by fradiaz            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -20,11 +20,10 @@ achievement_list = set([
     ])
 
 
-def gen_player_achievements() -> set:
+def gen_player_achievements() -> set[str]:
     k = random.randint(4, 8)
     new_set = set(random.sample(list(achievement_list), k=k))
     return new_set
-
 
 
 def analize_team() -> None:
