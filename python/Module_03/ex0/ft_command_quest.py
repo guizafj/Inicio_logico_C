@@ -1,13 +1,12 @@
-#!/usr/bin/env python3
 # ########################################################################### #
-#   shebang: 1                                                                #
+#   shebang: 0                                                                #
 #                                                          :::      ::::::::  #
 #   ft_command_quest.py                                  :+:      :+:    :+:  #
 #                                                      +:+ +:+         +:+    #
 #   By: fradiaz <fradiaz@student.42malaga.com>       +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/11/20 07:21:37 by fradiaz             #+#    #+#            #
-#   Updated: 2026/11/21 16:17:43 by fradiaz            ###   ########.fr      #
+#   Updated: 2026/12/19 19:12:37 by fradiaz            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -18,7 +17,7 @@ def print_args() -> None:
     if len(sys.argv) == 1:
         print(
             f"Program name: {sys.argv[0]}\n"
-            "No arguments provided!\n"
+            f"No arguments provided!\n"
             f"Total arguments: {len(sys.argv)}"
         )
     else:
