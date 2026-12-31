@@ -1,0 +1,11 @@
+[project]
+name = "Module_05_Bis"
+version = "0.1.0"
+description = "Stocking the reagents"
+authors = [{ name = "fradiaz"}]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "pandas (>=2.2.3,<3.0.0)",
+    "numpy (>=2.1.3,<3.0.0)",
+]
+

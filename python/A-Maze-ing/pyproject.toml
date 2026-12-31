@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "mazegen"
+version = "1.0.0"
+description = "maze generator in Python"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE.md"]
+authors = [
+    {name = "saruiz-g"},
+    {name = "fradiaz"}
+]
+dependencies = []
+[tool.setuptools]
+packages = ["mazegen"]
+[tool.setuptools.package-data]
+mazegen = ["py.typed"]
+[dependency-groups]
+dev = [
+    "flake8>=7.4.1",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.mypy]
+exclude = ['(^|/)(\.venv|tests)(/|$)']

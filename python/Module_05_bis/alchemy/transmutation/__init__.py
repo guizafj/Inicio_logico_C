@@ -1,19 +1,15 @@
-#!/usr/bin/env python3
 # ########################################################################### #
-#   shebang: 1                                                                #
+#   shebang: 0                                                                #
 #                                                          :::      ::::::::  #
-#    a_maze_in.py                                        :+:      :+:    :+:  #
+#   __init__.py                                          :+:      :+:    :+:  #
 #                                                      +:+ +:+         +:+    #
 #   By: fradiaz <fradiaz@student.42malaga.com>       +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
-#   Created: 2026/11/24 21:48:03 by fradiaz             #+#    #+#            #
-#   Updated: 2026/11/24 22:09:16 by fradiaz            ###   ########.fr      #
+#   Created: 2026/12/29 20:37:55 by fradiaz             #+#    #+#            #
+#   Updated: 2026/12/29 20:44:55 by fradiaz            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
-def main():
-    print("Hello from a-maze-ing!")
+from .recipes import lead_to_gold
 
-
-if __name__ == "__main__":
-    main()
+__all__ = ["lead_to_gold"]

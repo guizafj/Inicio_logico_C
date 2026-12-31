@@ -7,33 +7,37 @@
 #   By: fradiaz <fradiaz@student.42malaga.com>       +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/12/23 20:44:38 by fradiaz             #+#    #+#            #
-#   Updated: 2026/12/23 22:42:57 by fradiaz            ###   ########.fr      #
+#   Updated: 2026/12/26 21:39:39 by fradiaz            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
 import sys
 import typing
 
-def open_file_read() -> None:
-    if len(sys.argv) < 2:
-        print("Usage: ft_ancient_text.py <file>")
-    else:
-        try:
-            print("=== Cyber Archives Recovery ===")
-            print(f"Accesing file '{sys.argv[1]}'")
-            file: typing.IO[str] | None = None
-            file = open(sys.argv[1], "r")
-            print("---\n")
-            content: str = file.read()
-            print(content)
-        except OSError as error:
-            print(f"Error opening file '{sys.argv[1]}': {error}")
-        finally:
-            if file != None:
-                print(
-                    "---\n"
-                    f"File '{sys.argv[1]}'closed.")
-                file.close()
 
-if __name__  == "__main__":
+def open_file_read() -> None:
+    if len(sys.argv) != 2:
+        print("Usage: ft_ancient_text.py <file>")
+        return
+    path: str = sys.argv[1]
+    file: typing.IO[str] | None = None
+    read_ok: bool = False
+    print("=== Cyber Archives Recovery ===")
+    print(f"Accessing file '{path}'")
+    try:
+        file = open(path, "r", encoding="utf-8")
+        print("---\n")
+        content: str = file.read()
+        print(content)
+        read_ok = True
+    except OSError as error:
+        print(f"Error opening file '{path}': {error}")
+    finally:
+        if file is not None and not file.closed:
+            file.close()
+            if read_ok:
+                print(f"---\nFile '{path}' closed.")
+
+
+if __name__ == "__main__":
     open_file_read()
