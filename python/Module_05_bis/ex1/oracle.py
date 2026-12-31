@@ -6,7 +6,7 @@
 #   By: fradiaz <fradiaz@student.42malaga.com>       +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/12/29 12:50:03 by fradiaz             #+#    #+#            #
-#   Updated: 2026/12/30 10:37:57 by fradiaz            ###   ########.fr      #
+#   Updated: 2026/12/31 10:16:55 by fradiaz            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -26,7 +26,7 @@ def read_variables() -> None:
     }
     print("\nORACLE STATUS: Consulting the configuration...\n")
     try:
-        missing = [k for k, v in config.items() if v is None]
+        missing: list[str] = [k for k, v in config.items() if v is None]
         if len(missing) != 0:
             raise ValueError
     except ValueError:

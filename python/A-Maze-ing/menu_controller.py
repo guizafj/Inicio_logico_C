@@ -85,6 +85,7 @@ def apply_action(state: SessionState, key: str) -> bool:
     """
     action = key.upper()
     if action in ("Q", ""):
+        print("*_* Bye!")
         return False
     if action == "P":
         state.show_path = not state.show_path
